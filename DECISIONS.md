@@ -1,0 +1,183 @@
+# SciPL Design Decisions Log
+
+A record of the substantive decisions made during the SciPL design phase, in chronological order, with the reasoning behind each. This doc exists so that future-you (and any collaborator or lawyer reviewing SciPL) can see what was decided, when, and why — without having to reconstruct it from the conversation.
+
+---
+
+## D1 — SciPL is source-available, not "open source" (resolved)
+
+**Decision**: SciPL is a source-available licence, not OSI "open source" and not FSF "free software" (in the strict definitional sense).
+
+**Reasoning**: The OSI's Open Source Definition (OSD) #6 forbids field-of-endeavor restrictions. SSPL §13 was rejected on this basis. Any SciPL-style network clause that reaches operator-authored code beyond the licensed work will be similarly rejected. Trying to fit SciPL into OSI-approval would require gutting the network clause to RPL-narrow scope, which would defeat SciPL's primary purpose (closing the host-and-hide loophole). Author has explicitly accepted this trade-off.
+
+**Implication**: SciPL docs and the SciPL preamble must say this honestly. Do not use "open source" to describe SciPL. Use "source-available."
+
+---
+
+## D2 — Mandatory paid commercial use is dropped (resolved)
+
+**Decision**: SciPL does not contain any commercial-use restriction. Anyone — including for-profit companies — can use SciPL software under the public licence as long as they comply with copyleft and network reciprocity. There is no academic exemption because none is needed; the licence treats everyone the same.
+
+**Reasoning**: The original SciPL sketch had "free for academia, paid for commercial." On reflection (with the author's input), this was overkill for a single-author scientific project. It would have:
+- Required a separate commercial licence document.
+- Required precise drafting of "academic" vs "commercial" with all the PolyForm Noncommercial edge cases (pharma interns, B-corps, university spinouts, etc.).
+- Been a *second* OSD violation (in addition to the network clause).
+- Required CLA infrastructure for legally-clean dual licensing.
+- Generated enforcement burden the author cannot carry.
+
+The simplification removes all of that. The network clause does the philosophical work; commercial users who can comply are welcome; commercial users who cannot comply use the §14 informal-arrangements path.
+
+**Implication**: Drafting effort is reduced significantly. SciPL is "AGPLv3 with three changes" rather than "PolyForm + SSPL + GPLv3 + commercial license document."
+
+---
+
+## D3 — Marsyas-style informal commercial side (resolved)
+
+**Decision**: SciPL's commercial side is informal. There is no published commercial-licence document, no price list, no obligation in the licence itself for anyone to pay anything. The licensor handles non-public-licence inquiries directly, case-by-case, at sole discretion.
+
+**Reasoning**: This is the Marsyas operating model — the user's reference example. It works for solo academic projects because:
+- The volume of inquiries is low.
+- The licensor retains full discretion.
+- The public licence covers ~95% of users without any negotiation.
+- It avoids the legal-administrative overhead of a productized commercial licence.
+
+The licence captures this in §14 (Informal Alternative Arrangements) — a notice, not a contract. The licensor can decline, charge, or grant gratis as they see fit.
+
+**Implication**: No `LICENSE-COMMERCIAL.md` ships with SciPL. The README of a SciPL'd project just says "contact for non-public arrangements."
+
+---
+
+## D4 — Network clause path: N4 (SSPL-broad with cloud-native carve-outs and CAL-style framing) (resolved)
+
+**Decision**: SciPL adopts the N4 design from `NETWORK-RECIPROCITY.md` §9. The network clause:
+- **Triggers on deployment**, not modification (closes AGPL §13 Hole 1).
+- **Reaches operator-authored distinctive functionality**, not just the licensed work (closes AGPL §13 Hole 2).
+- **Carves out non-derivative third-party software** explicitly: OSes, language runtimes, generic infrastructure, proprietary cloud-provider services, hardware (so compliance is achievable).
+- **Frames the obligation in user-rights terms** (CAL-1.0 style): users of a service have the right to inspect what they are running.
+- **Internal-use exemption**: services accessible only to members of the operating organization are exempt.
+
+**Reasoning**: The author was asked the decision test:
+
+> "Imagine that within a year of releasing your software, a company forks it, runs it unmodified behind a proprietary stack, and sells access. They cite your work on their landing page but never publish a line of their own code. They make $X million per year doing this and contribute nothing back. Does that scenario fundamentally violate what you want for your work?"
+
+Author's answer: yes. AGPL doesn't catch this scenario (no modification → §13 doesn't trigger). N2 (RPL-narrow) doesn't catch it either (the operator's secret sauce is in *separate* code that talks to the unmodified Program). Only N3 / N4 catch it.
+
+N4 over N3 because N4 has the cloud-native carve-outs and the user-rights framing, both of which are needed for a clause that's actually compliable in 2026 cloud deployments.
+
+**Implication**: SciPL §13 is the novel core of the licence. It must get the most lawyer attention.
+
+---
+
+## D5 — "Spiritual successor to GPLv3 and AGPLv3" framing (resolved)
+
+**Decision**: SciPL's preamble explicitly frames the licence as the spiritual successor to GPLv3 (2007) and AGPLv3 (2007). The preamble cites the AGPL drafting history honestly: the FSF originally floated a network clause as GPLv3 §7(b)(4) in early 2006, removed it, and shipped a separate AGPLv3 instead. In the 19 years since, no further GPL-family licence has closed the §13 limits. SciPL fills that vacuum.
+
+**Reasoning**: The framing is historically accurate and defensible. It positions SciPL not as a competitor to AGPL but as the next step in a tradition the FSF started but did not complete. This makes SciPL harder to dismiss as a vanity license.
+
+**Implication**: The preamble is one of SciPL's most important rhetorical choices. It should be polished and legally non-operative (the body of the licence does the operative work; the preamble does the framing).
+
+---
+
+## D6 — Naming (partially resolved)
+
+**Decision**:
+- Full name: **Science Public Licence** (UK "Licence" spelling).
+- Colloquial: **SciPL**.
+- SPDX identifier: **SciPL-1.0** (because `SPL-1.0` is taken by Sun Public License v1.0, OSI-approved 2005).
+
+**Reasoning**: "Science Public Licence" is available across OSI/SPDX/license registries. The UK spelling distinguishes it from US-spelled licences. The SPDX identifier `SciPL-1.0` avoids collision with the existing Sun Public License entry (`SPL-1.0`).
+
+**Open**: The author has the option of "Sness Public Licence" (named after themselves) but explicitly declined ("not that vain lol"). Confirmed Science Public Licence.
+
+---
+
+## D7 — Drafting strategy (resolved)
+
+**Decision**: SciPL is "AGPLv3 with three substantive changes":
+
+1. **§13 (Network Reciprocity)** — fully rewritten from AGPLv3 §13.
+2. **§14 (Informal Alternative Arrangements)** — new, novel section.
+3. **§15 (Licence Compatibility)** — new, novel section (honest disclosure of GPL incompatibility).
+
+All other sections (§§1–12, §§16–20) are adapted verbatim or near-verbatim from AGPLv3 under the FSF's permission to copy this licence document verbatim.
+
+**Reasoning**: AGPLv3 boilerplate is well-tested, lawyer-familiar, and free to copy. Reinventing those sections would introduce drafting bugs and add nothing of value. The novel sections are the ones that need real attention.
+
+**Implication**: Lawyer review focuses on §13, §14, §15. The rest is mostly copy-paste.
+
+---
+
+## D8 — Contributor agreement (resolved as DCO-default)
+
+**Decision**: SciPL projects default to **DCO** (Developer Certificate of Origin, `Signed-off-by:` in commits). CLA is optional and not required for the simplified design.
+
+**Reasoning**: The dual-licensing model is informal (D3). The licensor only ever grants alternative licences over code they own. Outside contributors who retain copyright in their own contributions can contribute under SciPL via DCO; the licensor just won't be able to grant a commercial-style alternative license that covers those specific contributions.
+
+For most SciPL'd projects (especially small ones), this is fine. If the project grows and the contributor mix matters for a specific commercial inquiry, the licensor can negotiate sign-off from those contributors at that point.
+
+**Implication**: SciPL'd projects do not need CLA infrastructure to function. If outside contributions become a major fraction of the codebase, the licensor can migrate to an Apache ICLA-style CLA at that point.
+
+---
+
+## D9 — Drafting deliverables (in progress)
+
+**Decisions** so far:
+- `SciPL-1.0-DRAFT.md` — the actual licence text in draft form. **Created.**
+- The draft must be reviewed by a working software-licensing lawyer before publication. SFLC, Heather Meeker, or Kyle Mitchell are candidates. **Pending.**
+- After lawyer review and revision, the licence becomes `SciPL-1.0`.
+- Submit to SPDX for identifier registration. **Pending.**
+- Adopt SciPL on the author's first reference project. **Pending — author's choice of project.**
+
+---
+
+## D10 — Open questions still to resolve
+
+The remaining live questions, deferrable to drafting iteration:
+
+- Anti-tivoization clause from GPLv3 §6 — include? (recommendation: yes)
+- Sunset clause (e.g. SciPL converts to Apache-2.0 after N years) — include? (recommendation: optional, 10-15 years if included)
+- Steward identity for "or any later version" mechanic — author personally for v1.0; revisit later
+- First reference project to release under SciPL — author's choice
+- Public identification as the SciPL author — author's choice
+
+These are all in `QUESTIONS.md` Tier B/C/D.
+
+---
+
+## D11 — Two LLM-assisted legal review passes (resolved May 2026)
+
+**Decision**: Two iterative review passes were performed on `SciPL-1.0-DRAFT.md` by LLM systems acting in a software-licensing-counsel role. Material changes were accepted; one recommendation (governing-law clause) was rejected on public-licence-tradition grounds. The full record of the second pass is in `LEGAL-REVIEW.md`. The draft is now considered ready for a final pass by a practising software-licensing attorney before publication.
+
+**Substantive changes accepted from the review passes**
+
+- §0 Operator definition: added affiliate "Control" framework (≥ 50% voting power, contractual control, common control). Closes shell-company exploit of internal-use exemption.
+- §0 Service definition: API interactions explicitly included as a third interaction modality.
+- §0 Operator Source Code: scope language tightened from "constitutes the distinctive functionality" to "necessary to provide the material user-facing functionality." More legally tractable; "necessary" is a test a court can evaluate.
+- §0 Material user-facing functionality: configuration-as-code (Terraform, Helm charts, orchestration manifests) explicitly within scope.
+- §13.2(a): mixed-licence operator code handled via "to the extent you have the right to license it under this Licence, and otherwise under terms that permit recipients to read, copy, modify, and run." Earlier draft had assumed operators could relicense everything under SciPL — incorrect for stacks containing third-party copyleft components.
+- §13.2(b): retention period now keyed to "after public access to the Service has permanently ceased" (more precise than "after the Service is shut down").
+- §13.2(d): scope of anti-circumvention prohibition narrowed to "Operator Source Code that you are required to make available under this Section."
+- §13.4(e) (NEW): secrets / credentials / private keys / personal data / trade-secrets-not-embodied-in-code / law-violating-disclosures explicitly carved out. Critical for legal compliance — without this, the licence would have required disclosures that themselves violate other laws.
+- §13.5: keyed to "personnel of the Operator" plus "natural persons acting on behalf of the Operator within the scope of their engagement." Affiliate scope follows the new "Operator" definition.
+- §13.6(a): release notice must identify both the existence of mixed licensing and which licence each part is under (recipients need to know what governs each part).
+- §14: licensor's discretion stated as absolute. "No obligation to respond, negotiate, or enter into any such agreement." Defends against jurisdictions that could otherwise read §14 as a "promise to negotiate in good faith."
+- §15: re-framed as a "rule of construction and notice of licensing intent"; explicitly disclaims expanding the meaning of "derivative work" under applicable law. Defuses the strongest critique of SSPL — that it tries to expand copyright through licensing language. SciPL §15 explicitly does not.
+- §16: steward role formalized; initial steward is the licensor, who may designate a successor by public notice.
+
+**Recommendation rejected**
+
+- A governing-law clause was added to §20 in the second review pass and reverted in the cleanup pass. Reason: AGPLv3, GPLv3, MIT, Apache, MPL, BSD, RPL, and even SSPL all omit governing-law clauses, on a long-standing public-licence practitioner consensus that contract-first framing weakens copyright-conditional enforcement, exposes the licensor to consumer-protection challenges in some jurisdictions, and does not prevent foreign-jurisdiction lawsuits (which are a function of personal jurisdiction, not choice of law). The clause may be revisited if SciPL acquires institutional adopters who require a chosen-law framework; for v1.0 of a single-author scientific licence, omission is the more defensible default.
+
+**On LLM legal review**
+
+LLMs in a legal-review role tend to produce competent corporate-contracts-style suggestions and miss public-licence-tradition nuances. The governing-law recommendation is the canonical example. This is fine for iterative drafting; before publication, a practising software-licensing attorney (SFLC pro bono, Heather Meeker, or Kyle Mitchell) should review.
+
+**Implication**: `SciPL-1.0-DRAFT.md` is now in shape for final practising-counsel review. After that review, it becomes `SciPL-1.0` and proceeds to SPDX submission and adoption on a reference project. AGPLv3 boilerplate sections still need to be inlined verbatim before publication.
+
+---
+
+## How to use this log
+
+When making subsequent SciPL design decisions, append a new D-numbered entry. When revisiting a decision, edit the existing entry in place but add a "Revised: [date]" note with the new reasoning. Don't delete entries.
+
+This log is the single source of truth for "what did we decide and why." If a doc anywhere in this directory disagrees with this log, the log wins until updated.
