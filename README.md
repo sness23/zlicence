@@ -2,13 +2,13 @@
 
 A draft license for software where **scientific transparency** is non-negotiable.
 
-> **Status:** Design phase. No license text has been finalized. This directory holds research, design notes, and clarifying questions. Do not use SciPL for real software yet.
+> **Status:** Draft text exists, but SciPL is not publication-ready. This directory holds the draft licence, research, design notes, and clarifying questions. Do not use SciPL for real software until practising software-licensing counsel has reviewed and revised it.
 
 ## What SciPL is trying to do
 
-1. **Strong copyleft, GPLv3/AGPLv3-style** — modifications must be released under the same terms.
+1. **Strong source-available copyleft, GPLv3/AGPLv3-style** — modifications must be released under the same terms.
 2. **Stronger network reciprocity than AGPL** — if you run SciPL software as a web service, you must release the source for *the entire web service stack you operate*, not just the SciPL'd parts. This closes what the author considers a deeply harmful pattern: hiding implementations of (especially scientific) software behind a server to keep them effectively proprietary. See `NETWORK-RECIPROCITY.md`.
-3. **Free for everyone, like GPL** — the public license treats everyone the same: students, researchers, universities, hobbyists, and companies are all welcome to use SciPL software, *as long as they comply with copyleft and network reciprocity*.
+3. **Same public terms for everyone** — the public license treats everyone the same: students, researchers, universities, hobbyists, and companies are all welcome to use SciPL software, *as long as they comply with copyleft and network reciprocity*.
 4. **Informal commercial side, like Marsyas** — if a company can't comply with the public license (e.g., needs to ship SciPL software in a closed product, or operate a hosted version without releasing the stack), they contact the author directly to negotiate a commercial license. There is no published commercial-license document; commercial arrangements are case-by-case and informal.
 
 This is a simpler design than the original sketch (which had mandatory paid commercial use). Dropping mandatory paid commercial removes one OSD violation; the network clause keeps the other. SciPL is therefore still source-available, not OSI "open source" — but for a single, more defensible reason: it asks SaaS operators to release their stack.
@@ -34,7 +34,7 @@ This is a simpler design than the original sketch (which had mandatory paid comm
 
 ## Honest framing up front
 
-SciPL is **not OSI "open source"** because of the network-reciprocity clause (the SSPL §13-style stack disclosure). The OSI rejected SSPL in 2019 on OSD #6 grounds. SciPL inherits that rejection. SciPL **is** in spirit close to free software — anyone can use, modify, and redistribute it; the only catch is the network clause asking SaaS operators to publish their stack.
+SciPL is **not OSI "open source"** because of the network-reciprocity clause (the SSPL §13-style stack disclosure). The OSI rejected SSPL in 2019 on OSD #6 grounds. SciPL inherits that rejection. SciPL is source-available copyleft software: anyone can use, modify, and redistribute it under the licence terms, and the network clause asks SaaS operators to publish their stack.
 
 The author's view: the OSS movement's "no field-of-endeavor restriction" rule, while a good default, has produced a world where scientific software is systematically captured into proprietary SaaS pipelines that cannot be inspected. SciPL exists because one author wants to release work in a way that cannot support that pattern.
 
