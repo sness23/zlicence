@@ -48,7 +48,7 @@ The FSF permits verbatim copying of its licence documents. This draft instead co
 |-------------|--------------|
 | Boilerplate (most sections) | AGPLv3 (FSF, 2007) |
 | Network-reciprocity trigger (§13.1) | RPL-1.5 deployment trigger; AGPLv3 §13 |
-| Stack-disclosure scope (§13.3) | SSPL-1.0 §13 with explicit cloud-native carve-outs |
+| Stack-disclosure scope (§13.4) | SSPL-1.0 §13 with explicit cloud-native carve-outs |
 | User-rights framing (§13 preamble) | CAL-1.0 user-autonomy framing |
 | Informal arrangements notice (§14) | Marsyas operating model |
 
@@ -104,7 +104,7 @@ An interactive user interface displays "Appropriate Legal Notices" to the extent
 
 "Corresponding Source" is defined in Section 1.
 
-A "**Service**" means any deployment of the Program (modified or unmodified) such that any party other than the Operator, or other than personnel of the Operator acting within the scope of their engagement, can interact with the Program over a computer network, whether the interaction is direct (e.g. a user submitting requests through a user interface), indirect (e.g. a user's request reaching the Program through other software the Operator controls), or via an Application Programming Interface (API).
+A "**Service**" means any deployment of the Program (modified or unmodified) such that a party who is neither the Operator (or a member of the Operator Group) nor a natural person acting on behalf of the Operator or Operator Group within the scope of their engagement can interact with the Program over a computer network. Such interaction may be direct (e.g. a user submitting requests through a user interface), indirect (e.g. a user's request reaching the Program through other software the Operator controls), or via an Application Programming Interface (API).
 
 An "**Operator**" means the natural person or legal entity that controls a Service. Where multiple parties jointly control a Service — for example, by sharing operational responsibility, by federating components of the Service, or by structuring the Service across affiliated entities — each such party is an Operator, but each Operator is responsible under Section 13 only for Operator Source Code that the Operator controls or has the right to disclose.
 
@@ -114,7 +114,7 @@ An "**Operator Group**" means the Operator and any entity that Controls, is Cont
 
 The "**Operator Source Code**" of a Service means the source code for:
 
-(a) the Program, including any modifications the Operator has made to it; and
+(a) the Program, including any modifications the Operator or a member of the Operator Group has made to it; and
 
 (b) any other software and configuration files, in each case authored by or for the Operator or a member of the Operator Group and controlled by the Operator or a member of the Operator Group, that are necessary to provide the material user-facing functionality of the Service —
 

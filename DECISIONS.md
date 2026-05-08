@@ -209,6 +209,46 @@ LLMs in a legal-review role tend to produce competent corporate-contracts-style 
 
 ---
 
+## D13 — Third revision pass: §13 restructuring, Operator Group split, §2/§9 hooks (resolved May 2026)
+
+**Decision**: A third revision pass made several substantive structural improvements to SciPL-1.0-DRAFT, plus a QC sweep caught and fixed three drafting bugs. The pass changes are recorded here for the legal-review trail.
+
+### Substantive structural changes
+
+- **New §13.3 "Rights in Operator Source Code"** — explicit copyright and patent grants flowing from Operators to recipients of Operator Source Code released pursuant to §13. Three paragraphs: (i) copyright licence to read/copy/modify/run/propagate/convey; (ii) patent licence in claims that would be infringed by those activities, excluding claims infringed only by recipient's further modification; (iii) carve-out for OSC released under non-SciPL terms per §13.2(a). Old §13.3–§13.7 renumbered to §13.4–§13.8. Cross-references throughout the document updated.
+
+- **"Operator Group" added as a separate defined term in §0** — the affiliate-Control concept is now distinct from the "Operator" definition. "Operator" refers to the directly-controlling entity (or each of them, in joint-control cases). "Operator Group" refers to the Operator and its affiliates (entities that Control, are Controlled by, or are under common Control with the Operator). Sections that need affiliate scope (§13.4 OSC scope, §13.6 internal-use exemption, the Service definition) use "Operator Group"; sections that need narrow scope use "Operator."
+
+- **§2 (Basic Permissions) modified** — added the SciPL-specific hook: "operating the Program as part of a Service is permitted only subject to Section 13." This anchors §13 enforcement in the basic-permission grant rather than relying on §13 standing alone.
+
+- **§9 (Acceptance Not Required) modified** — extended acceptance-by-conduct to include operating as a Service: "operating the Program as part of a Service is permitted only under Section 13. Therefore, by modifying or propagating a covered work, or by operating the Program as part of a Service, you indicate your acceptance of this Licence to do so."
+
+- **§13.7(b) anti-gatekeeping language added** — Operator Source Code must be made available "without fee, individualized approval, non-disclosure agreement, or other discretionary gatekeeping. Authentication, registration, rate limiting, or similar controls may be used only to the extent reasonably necessary to prevent abuse and must not materially impair ordinary access by users of the Service."
+
+- **Drafting-notes framing softened on AGPLv3 inlining** — the AGPLv3-derived sections (§§ 1–12, 17–19) are now described as "provisionally inlined" with substitutions, not as verbatim copies. The status banner notes that counsel must restore to verbatim AGPLv3 wording or confirm an independent redraft before publication. This is the correct cautious position: the substitutions (License → Licence, §7(a) renumbering, the §2 and §9 SciPL hooks) take SciPL out of the FSF's verbatim-copying permission, so SciPL cannot claim to be a verbatim copy of AGPLv3.
+
+### QC fixes applied during the pass
+
+- **Service definition (§0) parse-error fix** — original wording "any party other than the Operator, or other than personnel of the Operator acting within the scope of their engagement" parses as "[not Operator] OR [not personnel]," which is logically true for almost every party and makes the Service definition too broad. Rewrote to "a party who is neither the Operator (or a member of the Operator Group) nor a natural person acting on behalf of the Operator or Operator Group within the scope of their engagement," correctly excluding both. Also extended to Operator Group to align with §13.6.
+
+- **Conceptual debt table cross-reference fix** — the entry "Stack-disclosure scope (§13.3)" was a stale reference to the pre-renumbering §13.3 (now §13.4 "Scope of Operator Source Code"). Updated to §13.4.
+
+- **OSC definition parallelism fix** — clause (a) said "modifications the Operator has made," while clause (b) extended to "Operator or a member of the Operator Group." Made (a) parallel: "modifications the Operator or a member of the Operator Group has made."
+
+### What this round did NOT change
+
+- The four paths analysis (D1, D4) — still N4 (SSPL-broad with cloud-native carve-outs and CAL-style framing).
+- The Marsyas-style informal commercial side (D3) — still §14, untouched.
+- §15 compatibility framing (D11) — still rule-of-construction, no expansion of "derivative work."
+- §20 governing law (D11) — still omitted, on public-licence-tradition grounds.
+- §16 stewardship (D11) — still licensor-as-initial-steward with successor-designation by public notice.
+
+### Implication
+
+The draft is now structurally complete. The remaining open items per `SciPL-1.0-DRAFT.md` are: (i) practising-counsel review (the AGPL-inlining must be restored to verbatim or confirmed as independent redraft); (ii) bracketed placeholders to fill (date, year, licensor name, canonical URL, contact); (iii) SPDX submission for `SciPL-1.0`; (iv) adoption on a reference project.
+
+---
+
 ## How to use this log
 
 When making subsequent SciPL design decisions, append a new D-numbered entry. When revisiting a decision, edit the existing entry in place but add a "Revised: [date]" note with the new reasoning. Don't delete entries.
