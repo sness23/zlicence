@@ -176,6 +176,39 @@ LLMs in a legal-review role tend to produce competent corporate-contracts-style 
 
 ---
 
+## D12 — AGPLv3 boilerplate inlined (resolved May 2026)
+
+**Decision**: Sections 1–12 and 17–19 of SciPL-1.0-DRAFT now contain the verbatim AGPLv3 text (FSF, 19 November 2007), with the following substitutions and structural changes applied:
+
+- `License` → `Licence` throughout, except in proper-name references to the GNU GPL/AGPL themselves (e.g., "GNU General Public License") and in the SPDX header convention (`SPDX-License-Identifier`).
+- `this License` → `this Licence` wherever the antecedent is the licence document itself (now SciPL).
+- §7(a) cross-reference: `sections 15 and 16 of this License` → `sections 17 and 18 of this Licence`. Required by SciPL's renumbering: AGPLv3's warranty (§15), liability (§16), and interpretation (§17) shift to SciPL §§ 17–19 because of the three new sections (§§ 13–15).
+- Verb forms (`licensed`, `licensing`, `licensee(s)`) preserved in their US/UK-shared spelling. Only the noun "licence" takes the British form.
+
+**Author-protection paragraph added to §16**: AGPLv3 §14's fourth paragraph ("Later licence versions may give you additional or different permissions. However, no additional obligations are imposed on any author or copyright holder as a result of your choosing to follow a later version.") was carried over to SciPL §16. This protects authors who release SciPL'd software with "or any later version" from being exposed to obligations under future licence versions they did not author. The earlier draft of §16 had omitted it.
+
+**§0 cleanups during inlining**:
+- The "Appropriate Legal Notices" definition was expanded from a brief paraphrase to the full AGPLv3 text (which adds the menu-prominent-item rule and clarifies what the notice must state).
+- The "Corresponding Source" introductory line was changed to a pointer to §1 (the now-inlined full definition), removing the previous external reference to "AGPLv3 §1".
+
+**Sections deliberately not inlined**:
+- AGPLv3 §13 (Remote Network Interaction; Use with the GNU General Public License). Replaced wholesale by SciPL §13 (Network Reciprocity). The "Use with the GNU General Public License" sub-provision in AGPLv3 §13 is not carried over — SciPL §15 declares incompatibility with the GPL/AGPL family for single-derivative-work combination.
+- AGPLv3 §14 (Revised Versions of this License). Replaced by SciPL §16, which substitutes a SciPL stewardship mechanism for AGPLv3's FSF stewardship. Otherwise tracks AGPLv3 §14 closely.
+- AGPLv3 Preamble. Replaced by SciPL preamble, which establishes SciPL as the spiritual successor to GPLv3 and AGPLv3 and explains the host-and-hide motivation.
+
+**Implementation note**: Inlining was done programmatically via a Python script (`/tmp/inline_agpl.py`) to ensure consistent application of substitutions across all sections and to avoid manual transcription errors. The script reads the AGPLv3 text fetched from `https://www.gnu.org/licenses/agpl-3.0.txt` and substitutes the AGPL section bodies into the SciPL placeholder positions. A pre-inline backup is preserved at `SciPL-1.0-DRAFT.md.before-inline` until the final practising-counsel review confirms the inlining.
+
+**Verification performed**:
+- Zero remaining `[Adapted verbatim from AGPLv3 §N.]` placeholders.
+- Zero erroneous `licenced` / `Licenced` / `licencing` / `Licencing` / `licencee` substitutions.
+- The five remaining `License` instances all correctly preserved (proper-name references and SPDX headers).
+- §7(a) cross-reference correctly says "sections 17 and 18 of this Licence".
+- Section structure preserved as §0, §1–§20.
+
+**Implication**: The draft is now a complete licence document, not a skeleton with placeholders. It can be sent to practising counsel for final review. Pre-publication tasks: practising-counsel review, fill bracketed placeholders (date, year, licensor name, canonical URL, contact), SPDX submission for `SciPL-1.0`, adoption on a reference project.
+
+---
+
 ## How to use this log
 
 When making subsequent SciPL design decisions, append a new D-numbered entry. When revisiting a decision, edit the existing entry in place but add a "Revised: [date]" note with the new reasoning. Don't delete entries.
